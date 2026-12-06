@@ -65,6 +65,23 @@ All the calls to pop and top are valid.
         Queue<Integer> temp = q1;
                         q1 = q2;
                         q2 = temp;
+
+        /*
+
+        Though we can solve this problem using single queue also
+        i.e.
+
+        q1.offer(x);
+
+        int n = q1.size()-1;
+
+        for( int i = 1; i <= n; i++ ){
+
+            int value = q1.poll();
+            q1.offer(value);
+        }
+
+         */
     }
 
     public int pop(){
