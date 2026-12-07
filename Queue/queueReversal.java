@@ -53,6 +53,34 @@ Amazon
         // Hence, queue reversed!
     }
 
+    // As we used stack in the above approach to reverse a queue
+    // And we know that, if stack is implemented to solve the problem
+    // then, that problem can also be solved using recursion without using stack i.e. inplace queue reversal
+    // Therefore
+
+    public void reverseHelper(Queue<Integer> q2){
+
+        // Base case
+        if(q2.isEmpty()){
+            return;
+        }
+
+        // 1 case mein solve karuga
+        int frontElement = q2.poll();
+
+        // Baaki recursion sambhal lega
+        reverseHelper(q2);
+
+        // recursion se wapas aate samay
+        q2.offer(frontElement);
+    }
+
+    public void reverseQueue2(Queue<Integer> q2){
+
+        reverseHelper(q2);
+    }
+
+
     static void main() {
 
         Queue<Integer> q = new LinkedList<>();
@@ -69,6 +97,23 @@ Amazon
         queue.reverseQueue(q);
         System.out.println(
                 "After reverse top element is : " + q.peek()
+        );
+
+        System.out.println("Using recursion");
+
+        Queue<Integer> q2 = new LinkedList<>();
+
+        q2.offer(10);
+        q2.offer(20);
+        q2.offer(30);
+        q2.offer(40);
+
+        System.out.println(
+                "Before reverse top element is : " + q2.peek()
+        );
+        queue.reverseQueue(q2);
+        System.out.println(
+                "After reverse top element is : " + q2.peek()
         );
     }
 }
