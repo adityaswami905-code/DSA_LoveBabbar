@@ -52,6 +52,9 @@ Constraints:
 
      */
 
+    // This question can be solved using bit manipulation with more efficient complexity
+    // Although we solved using queue, sometimes it may give TLE
+
     public int findTheWinner(int n, int k){
 
         Queue<Integer> q = new LinkedList<>();
