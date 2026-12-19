@@ -88,5 +88,14 @@ public class basics {
 
         System.out.println("Max Node: " + max(a));
         System.out.println("Min Node: " + min(a));
+
+        System.out.println("Levels: " + level(a));
+    }
+
+    private static int level(Node root) { // Kam ki Cheez hai
+
+        if( root == null ) return 0;
+
+        return 1 + Math.max(level(root.left),level(root.right));
     }
 }
