@@ -88,6 +88,28 @@ PayPal  Expedia     Twitter     American Express    NPCI
         }
     }
 
+    // Method 2 ->
+    Node lca2(Node root, int p , int q){
+
+        if( root == null ){
+            return null;
+        }
+
+        if( root.data == p || root.data == q ){
+            return root;
+        }
+
+        Node l = lca2(root.left,p,q);
+        Node r = lca2(root.right,p,q);
+
+        if( l != null && r != null ){
+            return root;
+        }
+        else{
+            return ( l == null ) ? r : l;
+        }
+    }
+
     static void main() {
 
         lcaInBT tree = new lcaInBT();
@@ -113,8 +135,14 @@ PayPal  Expedia     Twitter     American Express    NPCI
         int p = 4;
         int q = 5;
         Node ans = tree.lca(a,p,q);
+
         System.out.println(
-                " Lowest Common Ancestor: " + ans.data
+                "Lowest Common Ancestor: " + ans.data
+        );
+
+        Node ans2 = tree.lca2(a,p,q);
+        System.out.println(
+                "Lowest Common Ancestor(Method 2): " + ans2.data
         );
     }
 }
