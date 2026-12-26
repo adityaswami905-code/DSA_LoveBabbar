@@ -71,6 +71,10 @@ Microsoft
 
     public static ArrayList<Node> flatten(Node root){
 
+        if( root == null ){
+            return null;
+        }
+
         ArrayList<Node> arr = new ArrayList<>();
         dfs(root,arr);
 
