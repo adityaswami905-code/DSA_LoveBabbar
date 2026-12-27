@@ -1,6 +1,9 @@
 package DSA_LoveBabbar.Binary_Tree;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Deque;
 
 public class treeBoundaryTraversal {
 
@@ -126,6 +129,98 @@ Samsung     Snapdeal    FactSet     Hike    Payu    Kritikal Solutions
         }
         ans.add(root.data);
     }
+
+
+    // Iterative Approach ->
+
+    /*
+
+    public static void leftBoundary(Node root, ArrayList<Integer> ans){
+
+        while( root != null ){
+
+            if( root.left == null && root.right == null ){
+                return;
+            }
+
+            if( root.left != null ){
+                ans.add(root.data);
+                root = root.left;
+            }
+            else{
+                ans.add(root.data);
+                root = root.right;
+            }
+        }
+    }
+
+    public static void leafNodes(Node root, ArrayList<Integer> ans){
+
+        if( root == null ){
+            return;
+        }
+
+        if( root.left == null && root.right == null ){
+            ans.add(root.data);
+        }
+
+        leafNodes(root.left,ans);
+        leafNodes(root.right,ans);
+
+    }
+
+    public static void rightBoundary(Node root, ArrayList<Integer> ans){
+
+        ArrayList<Integer> arr = new ArrayList<>();
+
+        while( root != null ){
+
+            if( root.left == null && root.right == null ){
+                return;
+            }
+
+            if( root.right != null ){
+                arr.add(root.data);
+                root = root.right;
+            }
+            else{
+                arr.add(root.data);
+                root = root.left;
+            }
+
+            for( int i = arr.size()-1; i >= 0; i--){
+                ans.add(arr.get(i));
+            }
+        }
+
+        // Also we can write using stack due to its LIFO order
+
+        /*
+
+        Deque<Integer> st = new ArrayDeque<>();
+
+        while( root != null ){
+
+            if( root.left == null && root.right == null ){
+                return;
+            }
+
+            if( root.right != null ){
+                st.push(root.data);
+                root = root.right;
+            }
+            else{
+                st.push(root.data);
+                root = root.left;
+            }
+
+            while( !st.isEmpty() ){
+
+                ans.add(st.pop());
+            }
+        }
+
+         */
 
     static void main() {
 
