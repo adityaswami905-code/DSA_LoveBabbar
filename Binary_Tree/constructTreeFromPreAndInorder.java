@@ -33,8 +33,13 @@ Explanation: The tree will look like
 //    2
 
 Constraints:
-1 ≤ inorder.size() ≤ 103
-0 ≤ preorder.size() ≤ 103
+1 <= preorder.length <= 3000
+inorder.length == preorder.length
+-3000 <= preorder[i], inorder[i] <= 3000
+preorder and inorder consist of unique values.
+Each value of inorder also appears in preorder.
+preorder is guaranteed to be the preorder traversal of the tree.
+inorder is guaranteed to be the inorder traversal of the tree.
 
 Expected Complexities
 Time Complexity: O(n)
