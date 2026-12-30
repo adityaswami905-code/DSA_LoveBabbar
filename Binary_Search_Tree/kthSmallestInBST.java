@@ -58,6 +58,8 @@ Accolite    Amazon  Google
         }
     }
 
+    //NOTE -> Inorder of the BST will give the element in sorted order
+
     public static int kthSmallest(Node root, int k){
 
         ArrayList<Integer> arr =new ArrayList<>();
@@ -85,6 +87,39 @@ Accolite    Amazon  Google
 
     }
 
+    // Method 2 -> With better time complexity and has good logic
+
+    // initially we declare two variables
+    static int k2;
+    static int ans;
+
+    public static int kthSmallestElement(Node root, int k){
+
+        k2 = k;
+        ans = -1; // Initially
+        inorder2(root);
+
+        return ans;
+    }
+
+    private static void inorder2(Node root) {
+
+        // Base case
+        if( root == null ){
+            return;
+        }
+
+        // inorder logic
+        inorder2(root.left);
+        // Main logic
+        k2--; // until we found the kth smallest element i.e. when k2 == 0
+        if( k2 == 0){
+            ans = root.data;
+        }
+        inorder2(root.right);
+
+    }
+
     static void main() {
 
         Node a = new Node(20);
@@ -107,10 +142,16 @@ Accolite    Amazon  Google
         b.left = d; b.right = e;
         e.left = f; e.right = g;
 
+//        int k = 3;
+//        int ans = kthSmallest(a,k);
+//        System.out.println(
+//                "Kth smallest element in BST : " + ans
+//        );
+
         int k = 3;
-        int ans = kthSmallest(a,k);
+        int ans2 = kthSmallestElement(a,k);
         System.out.println(
-                "Kth smallest element in BST : " + ans
+                "Kth smallest element in BST(Method-2): " + ans2
         );
 
     }
