@@ -103,6 +103,29 @@ It's guaranteed that val does not exist in the original BST.
 
     }
 
+    // Method 2 (without using helper function i.e. void attach function
+
+    public static TreeNode insert(TreeNode root, int val){
+
+        if( root == null ){
+            return new TreeNode(val);
+        }
+
+        if( root.val < val ){
+            // Insertion in RST
+            root.right = insert(root.right,val);
+        }
+        else{
+            // root.val > val
+            // i.e. insertion in LST
+            root.left = insert(root.left,val);
+        }
+
+        // else
+        // i.e. if root.val == val
+        return root;
+    }
+
     public static void display(TreeNode root){
 
         if( root == null ){
@@ -135,11 +158,22 @@ It's guaranteed that val does not exist in the original BST.
         c.left = f; c.right = g;
 
         int val = 25;
+
         TreeNode ans = insertInBST(a,val);
+
         System.out.print(
                 "BST after inserting a new node: "
         );
         display(ans);
+        System.out.println();
+
+//        int val2 = 15;
+//        TreeNode ans2 = insert(a,val2);
+//        System.out.print(
+//                "BST after inserting a new node(Method-2): "
+//        );
+//        display(ans2);
+//        System.out.println();
 
 
     }
