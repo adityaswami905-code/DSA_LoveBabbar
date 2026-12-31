@@ -1,7 +1,6 @@
 package DSA_LoveBabbar.Binary_Search_Tree;
 
 import java.util.ArrayList;
-import java.util.Collections;
 
 public class bstToGST {
 
@@ -114,6 +113,36 @@ Amazon  Microsoft
         revInorder(root.left,arr);
     }
 
+    // Method 2 -> (Better one)
+    // i.e. without using any arraylist
+    // simply using a single sum variable
+    // Logic written as below
+
+    static int sum;
+
+    public static void revInorder2(Node root){
+
+        if( root == null ){
+            return;
+        }
+
+        // reverse inorder logic
+        revInorder2(root.right);
+        // Main logic
+        int val = root.data;
+        root.data = sum;
+        sum += val;
+        revInorder2(root.left);
+
+    }
+
+    public static Node convertGST(Node root){
+
+        revInorder2(root);
+        return root;
+    }
+
+
 
     public static void display(Node root){
 
@@ -150,7 +179,12 @@ Amazon  Microsoft
         c.left = f; c.right = g;
         g.left = h;
 
-        transformTree(a);
+//        transformTree(a);
+//        System.out.print("BST to Greater Sum Tree: ");
+//        display(a);
+//        System.out.println();
+
+        convertGST(a);
         System.out.print("BST to Greater Sum Tree: ");
         display(a);
         System.out.println();
