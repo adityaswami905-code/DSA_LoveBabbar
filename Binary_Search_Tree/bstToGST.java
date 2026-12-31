@@ -138,6 +138,7 @@ Amazon  Microsoft
 
     public static Node convertGST(Node root){
 
+        sum = 0; // Reset
         revInorder2(root);
         return root;
     }
