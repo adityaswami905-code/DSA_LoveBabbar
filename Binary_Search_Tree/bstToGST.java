@@ -81,9 +81,12 @@ Amazon  Microsoft
     public static void transformTree(Node root){
 
         ArrayList<Node> arr = new ArrayList<>();
-        inorder(root,arr);
+//        inorder(root,arr);
         // For suffix sum, reversing order
-        Collections.reverse(arr);
+//        Collections.reverse(arr);
+
+        revInorder(root,arr);
+
         // Initially
         int sum = 0;
         for( int i = 0; i < arr.size(); i++ ){
@@ -94,6 +97,23 @@ Amazon  Microsoft
             sum += val;
         }
     }
+
+    // We can avoid use of Collections to reverse the array
+    // Simply by reversing the order of inorder
+    // i.e. Left Root Right --> Right Root Left
+    // logic as below
+
+    public static void revInorder(Node root, ArrayList<Node> arr){
+
+        if( root == null ){
+            return;
+        }
+
+        revInorder(root.right,arr);
+        arr.add(root);
+        revInorder(root.left,arr);
+    }
+
 
     public static void display(Node root){
 
