@@ -75,6 +75,9 @@ Wooker      NPCI
 
     public static class Pair{
 
+
+        //Sometime some test cases gives error while using int,
+        // so convert it into long for correct one
         int max;
         int min;
 
